@@ -20,7 +20,8 @@ screen.onkey(snake.down, "Down")
 screen.onkey(snake.left, "Left")
 screen.onkey(snake.right, "Right")
 
-while True:
+is_game_on = True
+while is_game_on:
     screen.update()
     time.sleep(0.1)
     snake.move()
@@ -28,5 +29,5 @@ while True:
     if snake.segments[0].distance(food) < 15:
         food.refresh()
         scoreboard.increase_score()
-
+        snake.extend()
 screen.exitonclick()

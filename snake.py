@@ -10,11 +10,7 @@ class Snake:
 
     def create_snake(self):
         for position in STARTING_POSITIONS:
-            segment = Turtle(shape="square")
-            segment.color("white")
-            segment.penup()
-            segment.goto(position)
-            self.segments.append(segment)
+            self.add_segment(position)
 
     def move(self):
         for seg_index in range(len(self.segments)-1, 0, -1):
@@ -22,6 +18,16 @@ class Snake:
             y_pos = self.segments[seg_index-1].ycor()
             self.segments[seg_index].goto(x_pos, y_pos)
         self.segments[0].forward(MOVE_DISTANCE)
+
+    def add_segment(self, position):
+        segment = Turtle(shape="square")
+        segment.color("white")
+        segment.penup()
+        segment.goto(position)
+        self.segments.append(segment)
+
+    def extend(self):
+        self.add_segment(self.segments[-1].position())
 
     def up(self):
         if self.segments[0].heading() != 270:

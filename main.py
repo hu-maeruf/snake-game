@@ -4,41 +4,53 @@ from snake import Snake
 from food import Food
 from scoreboard import Scoreboard
 
+class Game:
+    def __init__(self):
+        self.snake = Snake()
+        self.food = Food()
+        self.scoreboard = Scoreboard()
+        self.is_game_on = True
+
+    def update_game(self):
+        self.snake.move()
+        self.check_food()
+        self.check_collision_wall()
+        self.check_collision_self()
+
+    def check_food(self):
+        if self.snake.head.distance(self.food) < 15:
+            self.food.refresh()
+            self.scoreboard.increase_score()
+            self.snake.extend()
+
+    def check_collision_wall(self):
+        if self.snake.head.xcor() > 280 or self.snake.head.xcor() < -280 or self.snake.head.ycor() > 280 or self.snake.head.ycor() < -280:
+            self.scoreboard.game_over()
+            self.is_game_on = False
+
+    def check_collision_self(self):
+        for segment in self.snake.segments[1:]:
+            if segment.distance(self.snake.head) < 10:
+                self.scoreboard.game_over()
+                self.is_game_on = False
+
 screen = Screen()
 screen.bgcolor("black")
 screen.setup(width=600, height=600)
 screen.title("Snake Game")
 screen.tracer(0)
 
-snake = Snake()
-food = Food()
-scoreboard = Scoreboard()
+game = Game()
 
 screen.listen()
-screen.onkey(snake.up, "Up")
-screen.onkey(snake.down, "Down")
-screen.onkey(snake.left, "Left")
-screen.onkey(snake.right, "Right")
+screen.onkey(game.snake.up, "Up")
+screen.onkey(game.snake.down, "Down")
+screen.onkey(game.snake.left, "Left")
+screen.onkey(game.snake.right, "Right")
 
-is_game_on = True
-while is_game_on:
+while game.is_game_on:
+    game.update_game()
     screen.update()
     time.sleep(0.1)
-    snake.move()
-
-    if snake.head.distance(food) < 15:
-        food.refresh()
-        scoreboard.increase_score()
-        snake.extend()
-
-    if snake.head.xcor() > 280 or snake.head.xcor() < -280 or snake.head.ycor() > 280 or snake.head.ycor() < -280:
-        print(f"X cores: {snake.head.xcor()}, Y cores: {snake.head.ycor()}")
-        is_game_on = False
-        scoreboard.game_over()
-
-    for segment in snake.segments[1:]:
-        if segment.distance(snake.head) < 10:
-            is_game_on = False
-            scoreboard.game_over()
 
 screen.exitonclick()

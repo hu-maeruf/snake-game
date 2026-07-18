@@ -17,3 +17,7 @@ class Scoreboard(Turtle):
         self.clear()
         self.score += 1
         self.write_score()
+
+    def game_over(self):
+        self.goto(0,0)
+        self.write("GAME OVER", align="center", font=("Courier", 15, "normal"))

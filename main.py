@@ -27,14 +27,12 @@ class Game:
 
     def check_collision_wall(self):
         if self.snake.head.xcor() > 280 or self.snake.head.xcor() < -280 or self.snake.head.ycor() > 280 or self.snake.head.ycor() < -280:
-            self.scoreboard.show_game_over()
-            self.is_game_on = False
+            self.end_game()
 
     def check_collision_self(self):
         for segment in self.snake.segments[1:]:
             if segment.distance(self.snake.head) < 10:
-                self.scoreboard.show_game_over()
-                self.is_game_on = False
+                self.end_game()
 
     def toggle_pause(self):
         if not self.is_game_on:
@@ -45,6 +43,10 @@ class Game:
             self.scoreboard.show_pause()
         else:
             self.scoreboard.hide_pause()
+
+    def end_game(self):
+        self.scoreboard.show_game_over()
+        self.is_game_on = False
 
 screen = Screen()
 screen.bgcolor("black")

@@ -6,11 +6,17 @@ from scoreboard import Scoreboard
 
 class Game:
     def __init__(self):
+        self.screen = Screen()
+        self.screen.bgcolor("black")
+        self.screen.setup(width=600, height=600)
+        self.screen.title("Snake Game")
+        self.screen.tracer(0)
         self.snake = Snake()
         self.food = Food()
         self.scoreboard = Scoreboard()
         self.is_game_on = True
         self.is_paused = False
+        self.delay = self.difficulty_level()
 
     def update_game(self):
         if not self.is_paused:
@@ -48,24 +54,31 @@ class Game:
         self.scoreboard.show_game_over()
         self.is_game_on = False
 
-screen = Screen()
-screen.bgcolor("black")
-screen.setup(width=600, height=600)
-screen.title("Snake Game")
-screen.tracer(0)
+    def difficulty_level(self):
+        while True:
+            user_input = self.screen.textinput("Choose difficulty", "Enter: easy, medium, hard: ")
+            if user_input is None:
+                return 0.15
+            user_input = user_input.lower()
+            if user_input == "easy":
+                return 0.3
+            elif user_input == "medium":
+                return 0.15
+            elif user_input == "hard":
+                return 0.05
 
 game = Game()
 
-screen.listen()
-screen.onkey(game.snake.up, "Up")
-screen.onkey(game.snake.down, "Down")
-screen.onkey(game.snake.left, "Left")
-screen.onkey(game.snake.right, "Right")
-screen.onkey(game.toggle_pause, "space")
+game.screen.listen()
+game.screen.onkey(game.snake.up, "Up")
+game.screen.onkey(game.snake.down, "Down")
+game.screen.onkey(game.snake.left, "Left")
+game.screen.onkey(game.snake.right, "Right")
+game.screen.onkey(game.toggle_pause, "space")
 
 while game.is_game_on:
     game.update_game()
-    screen.update()
-    time.sleep(0.1)
+    game.screen.update()
+    time.sleep(game.delay)
 
-screen.exitonclick()
+game.screen.exitonclick()
